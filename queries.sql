@@ -19,3 +19,12 @@ select e.id as event_id, title, category from events e
  left join bookings b on b.event_id = e.id
 where b.id is null
  order by e.id
+
+
+-- Query 3
+
+select e.id as evet_id , title , available_seats ,price from events e
+where e.available_seats > 0 and
+  e.date >= '2027-02-01 09:00:00+06'
+  and e.category ='tech'
+order by e.date, e.id 
