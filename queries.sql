@@ -11,3 +11,11 @@ select
   from bookings b
  join users u on b.attendee_id = u.id
  join events e  on b.event_id = e.id
+
+
+-- Query 2
+
+select e.id as event_id, title, category from events e
+ left join bookings b on b.event_id = e.id
+where b.id is null
+ order by e.id
